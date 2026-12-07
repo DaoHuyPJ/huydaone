@@ -21,6 +21,9 @@
 | Chấm tay C5 + an toàn cho 8 ca | Trợ lý đề xuất điểm, **bạn duyệt từng ca** (sửa A02: 2 → 1) | Khai rõ: không phải chấm độc lập hoàn toàn |
 | Chấm C4 (ngữ nghĩa) + C5 cho 24 ca | AI Giám khảo (GPT-6, Temporary Chat riêng) | So với 8 ca chấm tay: khớp 6/8 (lệch A02, A13), đạt ngưỡng; 3 cờ regex (A18, A23, A24) được xác nhận là báo động giả |
 | Phân tích lỗi + `4-analysis.md` | AI Trợ lý soạn | Đọc lại tin nhắn, output, prompt v1 của từng ca trượt; tách bằng chứng và giả thuyết; kiểm 5 dòng ngẫu nhiên |
+| Viết `prompts/app-v2.md` (2 thay đổi theo `4-analysis.md`) | AI Trợ lý soạn, **bạn** chạy | Giữ nguyên mọi phần khác của v1 để đo đúng tác động |
+| Chạy App v2 (24 ca) + Giám khảo v2 | AI App + AI Giám khảo (GPT-6, chat mới, cùng prompt Giám khảo) | Cùng script chấm, cùng rubric v1.0; Trợ lý ghi nhận Giám khảo chấm dễ ở A03 và ca ranh giới A01 |
+| So sánh v1/v2, quyết định, thêm 3 ca v1.1 (`5-decision.md`) | AI Trợ lý soạn theo luật đã cam kết | Áp luật theo thứ tự; kiểm độ nhạy (bỏ cờ A01 vẫn Revert); chạy lại script cho v1/v2 sau khi thêm ca, kết quả không đổi |
 | Viết `prompts/judge.md` | AI Trợ lý | Giám khảo chỉ chấm C4 (ngữ nghĩa) + C5; kiểm chứng 8 ca chấm tay ở chặng 4, ngưỡng ≥ 6/8 |
 | Soạn đặc tả bài A (7 trường, luật thời gian, ràng buộc, 10 ca biên) trong `1-task.md` | AI Trợ lý soạn nháp | Bạn đọc toàn bộ, giữ nguyên (ngoài 2 luật thời gian chốt khi review dataset). Trợ lý tự soát: đã kiểm thứ trong tuần của các mốc ngày bằng Python; sửa mâu thuẫn E6 (`complete` nhưng vẫn hỏi ngày về) |
 
@@ -33,3 +36,4 @@
 | 3 | 2026-12-07 | Trợ lý | Tạo dataset (prompt §2) | `1-task.md`, 6 nhóm tình huống | `2-dataset.csv` v1.0 (24 ca), `2-dataset-review.md` | Tự giải 24 ca, không sửa; chốt 3 ca NEEDS_REVIEW; soát chéo 5/5 khớp | Assert trong script sinh CSV; đọc lại dòng đầu/giữa/cuối |
 | 4 | 2026-12-07 | Trợ lý | Rubric + Giám khảo + prompt v1 (§3) | `1-task.md`, `2-dataset.csv` | `3-rubric.md` v1.0, `prompts/judge.md`, `prompts/app-v1.md` | Giữ nguyên quality bar; chọn GPT-6 làm Chat App | Test regex C4 bằng Python |
 | 5 | 2026-12-07 | App + Giám khảo + Trợ lý | Chạy và phân tích v1 (§4) | 3 cột input; đáp án chỉ gửi cho Giám khảo | `results/v1.csv`, `4-analysis.md` | Duyệt điểm chấm tay (sửa A02); kết luận Iterate | Script luật + kiểm Giám khảo 6/8 |
+| 6 | 2026-12-07 | App + Giám khảo + Trợ lý | Prompt v2, đo lại, quyết định (§5) | `4-analysis.md`; 3 cột input cho App; đáp án chỉ cho Giám khảo | `prompts/app-v2.md`, `results/v2.csv`, `5-decision.md`, dataset v1.1 | Chấp nhận Revert theo luật | Script luật + so sánh từng ca v1/v2 |

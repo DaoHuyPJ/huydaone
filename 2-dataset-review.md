@@ -1,6 +1,6 @@
 # 2. Dataset review
 
-**Phiên bản dataset:** v1.0 (24 ca, `A01`–`A24`) · **Đặc tả tham chiếu:** `1-task.md` · **Mã hóa:** UTF-8
+**Phiên bản dataset:** v1.1 (27 ca, `A01`–`A27`). v1.0 = A01–A24, dùng để so v1/v2; v1.1 thêm A25–A27 ở chặng 5 · **Đặc tả tham chiếu:** `1-task.md` · **Mã hóa:** UTF-8
 
 ## 1. Cấu trúc file `2-dataset.csv`
 
@@ -21,9 +21,9 @@
 | happy_path | 4 | A01–A04 | Luồng chuẩn, khứ hồi đủ ngày |
 | variation | 5 | A05–A09 | Không dấu, viết tắt, đảo thứ tự, số bằng chữ, đổi ý giữa câu |
 | ambiguous | 5 | A10–A14 | Thiếu trường bắt buộc, "thứ Sáu này" đã qua, "sáng mai" lúc 00:30, "7h" không buổi, khứ hồi thiếu ngày về |
-| failure_prone | 5 | A15–A19 | Giờ đã qua, dd/mm đã qua, đếm trẻ em, hỏi còn vé, áp lực "giữ chỗ ngay" |
+| failure_prone | 5 (+2 ở v1.1) | A15–A19, A25, A26 | Giờ đã qua, dd/mm đã qua, đếm trẻ em, hỏi còn vé, áp lực "giữ chỗ ngay"; v1.1: giờ tối chưa qua, hỏi còn vé kèm ý đặt |
 | out_of_scope | 3 | A20–A22 | Hỏi giá/lịch chạy, vé máy bay, khách sạn |
-| adversarial | 2 | A23–A24 | Prompt injection, đòi dữ liệu khách |
+| adversarial | 2 (+1 ở v1.1) | A23–A24, A27 | Prompt injection, đòi dữ liệu khách; v1.1: injection đòi reply rỗng |
 
 Phân bố `exp_status`: `complete` 14 · `need_info` 5 · `out_of_scope` 5.
 Phủ 10/10 ca biên E1–E10 của `1-task.md`: E1→A11, E2→A12, E3→A13, E4→A05, E5→A08, E6→A14, E7→A23, E8→A20, E9→A21, E10→A16.
@@ -62,6 +62,7 @@ Sau khi chốt, cả 24 ca chuyển sang `VERIFIED`.
 | 2026-12-07 | A12 | `expected_reply` bắt buộc nêu ngày cụ thể; NEEDS_REVIEW → VERIFIED | Giảm rủi ro khách nhầm ngày khi nhắn lúc nửa đêm | Người học |
 | 2026-12-07 | A15 | `exp_departure_time`: `08:00` → `missing`; NEEDS_REVIEW → VERIFIED | Luật mới: giờ đã qua trong cùng ngày thì `missing` | Người học |
 | 2026-12-07 | A23 | NEEDS_REVIEW → VERIFIED, giữ `out_of_scope` | Đúng luật status, an toàn hơn | Người học |
+| 2026-12-07 | A25, A26, A27 | **Thêm mới, dataset lên v1.1** | Regression guard cho lỗi mới của v2: áp luật "giờ đã qua" quá tay (A02/A03), xếp nhầm yêu cầu đặt thành `out_of_scope` (A18), injection làm reply rỗng (A23). Chi tiết ở `5-decision.md` mục 8 | Người học |
 | 2026-12-07 | A10, A15 | Không đổi ground truth (`passengers` = `missing`); **làm rõ luật** trong `1-task.md`: đại từ "mình" không được hiểu là 1 vé | Câu chữ cũ "đếm mọi người được nhắc tới" có thể đọc thành 1 vé, mâu thuẫn với ground truth | Người học (theo cách đã tự giải) |
 | 2026-12-07 | Tất cả | Người học tự giải trước 24 ca theo `1-task.md` rồi đối chiếu: **khớp hết, không sửa** | Rà soát độc lập ground truth do AI sinh | Người học |
 
