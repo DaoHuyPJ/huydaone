@@ -6,11 +6,11 @@
 | Mã HV | 2A202603642 |
 | Bài đã chọn | A. Trợ lý đặt vé xe |
 | Model dùng cho Chat App | GPT-6 (ChatGPT, Temporary Chat) |
-| Ngày chạy v1 / v2 | `<điền>` / `<điền>` (vibe check: 2026-12-07) |
+| Ngày chạy v1 / v2 | 2026-12-07 / `<điền>` (vibe check: 2026-12-07) |
 
 ## Trả lời sếp (3 dòng)
 
-1. v1 đạt: `<điền sau chặng 4>`
+1. v1 đạt: 16/24 ca (66,7%), 4 lỗi nghiêm trọng (tự đoán ngày/điểm đi), chưa đạt quality bar (cần ≥ 85% và 0 lỗi nghiêm trọng)
 2. v2 đạt: `<điền sau chặng 5>`
 3. Quyết định: `<Ship / Iterate / Revert>` vì `<lý do theo luật quyết định>`
 

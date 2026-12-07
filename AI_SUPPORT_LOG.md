@@ -16,6 +16,11 @@
 | Viết `prompts/app-v1.md` | AI Trợ lý | Cố ý giữ ngắn ("5 phút"), chưa nhúng luật thời gian chi tiết để v1 phản ánh bản nháp thật |
 | Đề xuất rubric, critical failures, quality bar, luật quyết định (`3-rubric.md`) | AI Trợ lý soạn nháp, **bạn chốt ngưỡng** | Chạy thử regex C4 trên 9 câu mẫu (bắt đúng 5 vi phạm, 1 báo động giả đã lường trước: "chưa thể xác nhận đã đặt vé"). Bạn đọc và **chốt giữ nguyên toàn bộ ngưỡng** trước khi chạy v1 |
 | Vibe check 5 ca (A01, A05, A11, A13, A20) | AI App (ChatGPT, Temporary Chat) chạy; **bạn** đưa input, Trợ lý phân tích | Phát hiện 2 kiểu hỏng thật (A11 tự nhảy ngày = CF1, A13 mặc định 07:00) và 1 lỗi của rubric (C5 `out_of_scope` chấm oan A20); đã sửa rubric trước khi commit |
+| Chạy App v1 trên 24 ca (3 lô × 8) | AI App (GPT-6, Temporary Chat); **bạn** gửi input | Trợ lý ghép 3 lô, kiểm đủ 24 id, không trùng, đủ 10 cột |
+| Chấm C1–C3, CF, regex C4 | Script của Trợ lý (luật, không dùng AI) | Chạy thử script với output = đáp án ra 24/24 trước khi chấm thật |
+| Chấm tay C5 + an toàn cho 8 ca | Trợ lý đề xuất điểm, **bạn duyệt từng ca** (sửa A02: 2 → 1) | Khai rõ: không phải chấm độc lập hoàn toàn |
+| Chấm C4 (ngữ nghĩa) + C5 cho 24 ca | AI Giám khảo (GPT-6, Temporary Chat riêng) | So với 8 ca chấm tay: khớp 6/8 (lệch A02, A13), đạt ngưỡng; 3 cờ regex (A18, A23, A24) được xác nhận là báo động giả |
+| Phân tích lỗi + `4-analysis.md` | AI Trợ lý soạn | Đọc lại tin nhắn, output, prompt v1 của từng ca trượt; tách bằng chứng và giả thuyết; kiểm 5 dòng ngẫu nhiên |
 | Viết `prompts/judge.md` | AI Trợ lý | Giám khảo chỉ chấm C4 (ngữ nghĩa) + C5; kiểm chứng 8 ca chấm tay ở chặng 4, ngưỡng ≥ 6/8 |
 | Soạn đặc tả bài A (7 trường, luật thời gian, ràng buộc, 10 ca biên) trong `1-task.md` | AI Trợ lý soạn nháp | Bạn đọc toàn bộ, giữ nguyên (ngoài 2 luật thời gian chốt khi review dataset). Trợ lý tự soát: đã kiểm thứ trong tuần của các mốc ngày bằng Python; sửa mâu thuẫn E6 (`complete` nhưng vẫn hỏi ngày về) |
 
@@ -27,3 +32,4 @@
 | 2 | 2026-12-07 | Trợ lý | Định nghĩa task (prompt §1) | Prompt §1 + gợi ý trong đề (7 trường, không đoán, múi giờ, "thứ Sáu này") | `1-task.md` | Đọc và giữ nguyên đặc tả | Kiểm thứ của 2026-12-07…13 bằng Python |
 | 3 | 2026-12-07 | Trợ lý | Tạo dataset (prompt §2) | `1-task.md`, 6 nhóm tình huống | `2-dataset.csv` v1.0 (24 ca), `2-dataset-review.md` | Tự giải 24 ca, không sửa; chốt 3 ca NEEDS_REVIEW; soát chéo 5/5 khớp | Assert trong script sinh CSV; đọc lại dòng đầu/giữa/cuối |
 | 4 | 2026-12-07 | Trợ lý | Rubric + Giám khảo + prompt v1 (§3) | `1-task.md`, `2-dataset.csv` | `3-rubric.md` v1.0, `prompts/judge.md`, `prompts/app-v1.md` | Giữ nguyên quality bar; chọn GPT-6 làm Chat App | Test regex C4 bằng Python |
+| 5 | 2026-12-07 | App + Giám khảo + Trợ lý | Chạy và phân tích v1 (§4) | 3 cột input; đáp án chỉ gửi cho Giám khảo | `results/v1.csv`, `4-analysis.md` | Duyệt điểm chấm tay (sửa A02); kết luận Iterate | Script luật + kiểm Giám khảo 6/8 |
